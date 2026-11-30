@@ -4,7 +4,9 @@ import { extname, join, relative, } from "node:path";
 import { defineConfig } from "rollup";
 
 const libbasedir = join(import.meta.dirname, "/src/lib");
-const libfiles = globSync(["**/*.js", "**/*.jsx"].map((p) => join(libbasedir, p)));
+const libfiles = globSync(
+  ["**/*.js", "**/*.jsx"].map((p) => join(libbasedir, p)),
+  { exclude: ["/**/*.test.js", "/**/*.test.jsx"] });
 const libentries = Object.fromEntries(
   libfiles.map((path) => [
     relative(libbasedir, path.substring(0, path.length - extname(path).length)),

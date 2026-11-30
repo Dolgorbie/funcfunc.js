@@ -236,7 +236,7 @@ function _chainOver(opts, length, func, target, i) {
 class _MultiOpt extends OptBase {
   constructor(opts) {
     super();
-    this._opts = [...opts];
+    this._opts = opts;
   }
 
   view(target) {
@@ -252,27 +252,31 @@ class _MultiOpt extends OptBase {
       if (isFailed(next)) {
         return target;
       }
-      throw TypeError("both target and next are failures");
+      const { _opts } = this;
+      if (next.length !== _opts.length) {
+        throw RangeError("length of next array and opts are not same number");
+      }
+
+      return reduce2((target, opt, next) => opt.put(target, next), target, _opts, next);
     }
 
     const { _opts } = this;
-
     if (next.length !== _opts.length) {
       throw RangeError("length of next array and opts are not same number");
     }
 
-    return reduce2((acc, opt, next) => opt.put(acc, next), target, this._opts, next);
+    return reduce2((target, opt, next) => opt.put(target, next), target, this._opts, next);
   }
 }
 
-export function isOpt(x) {
+export function isOptical(x) {
   return x instanceof OptBase;
 }
 
 export function chainOpt(opts) {
   opts = [
     ...gflatMap1((opt) => {
-      if (!isOpt(opt)) {
+      if (!isOptical(opt)) {
         throw TypeError("not an opt");
       }
       return opt instanceof _ChainOpt ? opt._opts : [opt];
@@ -304,7 +308,7 @@ export function pathOpt(keys) {
       case "symbol":
         return new _ObjOpt(k);
       default:
-        if (isOpt(k)) {
+        if (isOptical(k)) {
           return k;
         }
         throw TypeError("key requires a number, string, symbol, or Opt");
@@ -313,7 +317,23 @@ export function pathOpt(keys) {
 }
 
 export function multiOpt(opts) {
-  return new _MultiOpt(opts);
+  opts = [
+    ...gflatMap1((opt) => {
+      if (!isOptical(opt)) {
+        throw TypeError("not an opt");
+      }
+      return opt instanceof _MultiOpt ? opt._opts : [opt];
+    }, opts)
+  ];
+
+  switch (opts.length) {
+    case 0:
+      return _IdOpt._SINGLETON;
+    case 1:
+      return opts[0];
+    default:
+      return new _MultiOpt(opts);
+  }
 }
 
 export function view(opt, target) {
