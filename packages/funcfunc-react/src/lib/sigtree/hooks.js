@@ -1,9 +1,9 @@
-import { view } from "funcfunc/lens";
-import { every2 } from "funcfunc/sequence/array-utils";
-import { atom, deref, effect, focus, release, retain, track } from "funcfunc/sigtree/core";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 
-import { usePath } from "../optical/hooks";
+import { isOptical, view } from "funcfunc/optical";
+import { atom, deref, effect, focus, release, retain, track } from "funcfunc/sigtree/core";
+
+import { usePathOpt } from "../optical/hooks";
 
 
 export function useAtom(init, initFn = void 0) {
@@ -15,45 +15,45 @@ export function useSigEffect(handler, depSigs) {
   const handlerRef = useRef(handler);
   handlerRef.current = handler;
 
-  const stateRef = useRef(null);
-  if (stateRef.current == null) {
-    stateRef.current = {
-      _eff: effect((...args) => handlerRef.current(...args), ...depSigs),
-      _deps: depSigs,
-    };
-  }
-
-  const { current } = stateRef;
-  const { _deps } = current;
-  const eff = _deps.length === depSigs.length && every2(Object.is, _deps, depSigs)
-    ? current._eff
-    : effect((...args) => handlerRef.current(...args), ...depSigs);
-
-  useEffect(() => {
-    stateRef.current = { _eff: eff, _deps: depSigs };
-  }, [eff]);
-
+  const eff = useMemo(() => effect((...args) => handlerRef.current(...args), ...depSigs), depSigs);
   useLifeCycle(eff);
 
   return eff;
 }
 
 export function useUnsyncedValue(sig) {
-  const [state, setState] = useState(() => ({ _sig: sig, _value: deref(sig) }));
-  const { _sig, _value } = state;
+  const [state, dispatch] = useReducer(reduceUnsyncedState, sig, initUnsyncedState);
+  const { _value, _sig } = state;
 
-  let result;
-  if (_sig === sig) {
-    result = _value;
-  } else {
-    setState({ _sig: sig, _value: result = deref(sig) });
+  const firstValue = useMemo(() => deref(sig), [sig]);
+
+  useSigEffect((value) => dispatch({ _value: value }), [sig]);
+
+  useEffect(() => {
+    dispatch({ _sig: sig });
+  }, [sig]);
+
+  return Object.is(sig, _sig) ? _value : firstValue;
+}
+
+function initUnsyncedState(sig) {
+  return { _value: deref(sig), _sig: sig };
+}
+
+function reduceUnsyncedState(prev, next) {
+  if ("_value" in next) {
+    if (Object.is(prev._value, next._value)) {
+      return prev;
+    }
+    return { _value: next._value, _sig: prev._sig };
   }
 
-  useSigEffect((nextVal) => {
-    setState((prev) => Object.is(prev._value, nextVal) ? prev : { ...prev, _value: nextVal });
-  }, [_sig]);
-
-  return result;
+  if ("_sig" in next) {
+    if (Object.is(prev._sig, next._sig)) {
+      return prev;
+    }
+    return { _value: prev._value, _sig: next._sig };
+  }
 }
 
 export function useValue(sig) {
@@ -76,54 +76,40 @@ export function useTrack(handler, depSigs) {
   const handlerRef = useRef(handler);
   handlerRef.current = handler;
 
-  const stateRef = useRef(null);
-  if (stateRef.current == null) {
-    stateRef.current = {
-      _sig: track((...args) => handlerRef.current(...args), ...depSigs),
-      _deps: depSigs,
-    };
-  }
-
-  const { current } = stateRef;
-  const { _deps } = current;
-  const result = _deps.length === depSigs.length && every2(Object.is, _deps, depSigs)
-    ? current._sig
-    : track((...args) => handlerRef.current(...args), ...depSigs);
-
-  useEffect(() => {
-    stateRef.current = { _sig: result, _deps: depSigs };
-  }, [result]);
+  const result = useMemo(() => track((...args) => handlerRef.current(...args), ...depSigs), depSigs);
 
   useLifeCycle(result);
 
   return result;
 }
 
-export function useFocus(lns, depSig) {
-  const sig = useMemo(() => focus(lns, depSig), [lns, depSig]);
+export function useFocus(optical, depSig) {
+  const result = useMemo(() => focus(optical, depSig), [optical, depSig]);
 
-  useLifeCycle(sig);
+  useLifeCycle(result);
 
-  return sig;
+  return result;
 }
 
-export function usePathFocus(depPath, depSig) {
-  const lens = usePath(depPath);
-  const sig = useMemo(() => focus(lens, depSig), [lens, depSig]);
+export function usePathFocus(keys, depSig) {
+  const optical = usePathOpt(keys);
+  const result = useMemo(() => focus(optical, depSig), [optical, depSig]);
 
-  useLifeCycle(sig);
+  useLifeCycle(result);
 
-  return sig;
+  return result;
 }
 
 export function useDirectRef(sig, mappings) {
-  const [memoMappings] = useState(mappings);
+  const mappingsRef = useRef(mappings);
+  mappingsRef.current = mappings;
 
   return useCallback((dom) => {
-    const props = Object.keys(memoMappings);
     const eff = effect((data) => {
+      const mappings = mappingsRef.current;
+      const props = Object.keys(mappings);
       for (const p of props) {
-        const getter = memoMappings[p];
+        const getter = mappings[p];
         if (getter == null) {
           continue;
         }
@@ -131,21 +117,17 @@ export function useDirectRef(sig, mappings) {
         switch (typeof getter) {
           case "number":
           case "string":
-          case "symbol": {
+          case "symbol":
             replaceAttr(dom, p, data[getter]);
             break;
-          }
-          case "function": {
+          case "function":
             replaceAttr(dom, p, getter(data));
             break;
-          }
-          case "object": {
+          default:
+            if (!isOptical(getter)) {
+              throw TypeError("not supported mapping");
+            }
             replaceAttr(dom, p, view(getter, data));
-            break;
-          }
-          default: {
-            throw Error("unrecognized mapping");
-          }
         }
       }
     }, sig);
@@ -154,7 +136,7 @@ export function useDirectRef(sig, mappings) {
     return () => {
       release(eff);
     };
-  }, [sig, memoMappings]);
+  }, [sig]);
 }
 
 function replaceAttr(dom, param, value) {

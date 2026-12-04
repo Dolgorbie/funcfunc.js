@@ -111,6 +111,32 @@ class _IdOpt extends OptBase {
   }
 }
 
+class _GenericOpt extends OptBase {
+  constructor(view, over, thisArg) {
+    super();
+    [this._view, this._over] = thisArg === void 0
+      ? [view, over]
+      : [view.bind(thisArg), over.bind(thisArg)];
+  }
+
+  view(target) {
+    return this._view(target);
+  }
+
+  over(target, func) {
+    return this._over(target, func);
+  }
+}
+
+class _GenericBasicOpt extends BasicOptBase {
+  constructor(view, put, create, remove, thisArg) {
+    super();
+    [this._viewImpl, this._putImpl, this._create, this._remove] = thisArg === void 0
+      ? [view, put, create, remove]
+      : [view.bind(thisArg), put.bind(thisArg), create.bind(thisArg), remove.bind(thisArg)];
+  }
+}
+
 class _ObjOpt extends BasicOptBase {
   constructor(key) {
     super();
@@ -272,6 +298,45 @@ class _MultiOpt extends OptBase {
 
 export function isOptical(x) {
   return x instanceof OptBase;
+}
+
+export function optical(defs) {
+  if (!("view" in defs)) {
+    throw TypeError("view function is not defined");
+  }
+  if (typeof defs.view !== "function") {
+    throw TypeError("view is not function");
+  }
+
+  if ("over" in defs) {
+    if (typeof defs.over !== "function") {
+      throw TypeError("over is not function");
+    }
+    return new _GenericOpt(defs.view, defs.over, defs.thisArg);
+  }
+
+  if (!("put" in defs)) {
+    throw TypeError("put function is not defined");
+  }
+  if (typeof defs.put !== "function") {
+    throw TypeError("put is not function");
+  }
+
+  if (!("create" in defs)) {
+    throw TypeError("create function is not defined");
+  }
+  if (typeof defs.create !== "function") {
+    throw TypeError("create is not function");
+  }
+
+  if (!("remove" in defs)) {
+    throw TypeError("remove function is not defined");
+  }
+  if (typeof defs.remove !== "function") {
+    throw TypeError("remove is not function");
+  }
+
+  return new _GenericBasicOpt(defs.view, defs.put, defs.create, defs.remove, defs.thisArg);
 }
 
 export function chainOpt(opts) {

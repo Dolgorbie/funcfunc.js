@@ -1,6 +1,7 @@
+import { useCallback } from "react";
+
 import { update } from "funcfunc/lens";
 import { swap } from "funcfunc/sigtree/core";
-import { useCallback } from "react";
 
 import { useAppDb } from "../app-db/app-db-hooks";
 import { contentsLens, idsLens, messageListLens } from "./domain";

@@ -9,8 +9,8 @@ export function atom(init) {
   return new _Atom(init);
 }
 
-export function focus(lns, sig) {
-  return new _Focus(lns, sig);
+export function focus(optical, sig) {
+  return new _Focus(optical, sig);
 }
 
 export function track(handler, ...sigs) {
@@ -175,7 +175,7 @@ class _Focus {
   _effectSet = new Set();
   _childSet = new Set();
 
-  _lens = null;
+  _optical = null;
   _depSig = null;
 
   _depValue = void 0;
@@ -184,11 +184,11 @@ class _Focus {
   _state = _ST_DISABLED;
   _count = 0;
 
-  constructor(lens, sig) {
-    this._lens = lens;
+  constructor(optical, sig) {
+    this._optical = optical;
     this._depSig = sig;
     this._depValue = deref(sig);
-    this._value = lens.view(this._depValue);
+    this._value = optical.view(this._depValue);
   }
 
   _update() {
@@ -203,7 +203,7 @@ class _Focus {
         if (Object.is(dv, this._depValue)) {
           break;
         }
-        this._value = this._lens.view(dv);
+        this._value = this._optical.view(dv);
         this._depValue = dv;
         break;
       }
@@ -217,7 +217,9 @@ class _Focus {
   }
 
   _updateRoot(toNext, ...args) {
-    return this._depSig._updateRoot((prevDepValue) => this._lens.update(prevDepValue, (prev) => toNext(prev, ...args)));
+    return this._depSig._updateRoot((prevDepValue) =>
+      this._optical.over(prevDepValue, (prev) => toNext(prev, ...args))
+    );
   }
 
   _setup() {

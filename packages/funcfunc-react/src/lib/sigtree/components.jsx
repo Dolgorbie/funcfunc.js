@@ -23,12 +23,12 @@ export function WithTrack({ sigs, handler, children }) {
   return useMemo(() => children ? children(track) : void 0, [children, track]);
 }
 
-export function WithFocus({ sig, lens, children }) {
-  const focus = useFocus(lens, sig);
+export function WithFocus({ sig, optical, children }) {
+  const focus = useFocus(optical, sig);
   return useMemo(() => children ? children(focus) : void 0, [children, focus]);
 }
 
-export function WithPathFocus({ sig, path, children }) {
-  const focus = usePathFocus(path, sig);
+export function WithPathFocus({ sig, keys, children }) {
+  const focus = usePathFocus(keys, sig);
   return useMemo(() => children ? children(focus) : void 0, [children, focus]);
 }

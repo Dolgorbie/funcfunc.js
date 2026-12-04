@@ -1,5 +1,6 @@
+import { useMemo } from "react";
+
 import { cmp, methodF, newF, pa, pipe, refF, xpa } from "funcfunc/core";
-import { useMemo, useState } from "react";
 
 
 export function useMethodF(method) {
@@ -15,39 +16,17 @@ export function useNewF(methodName) {
 }
 
 export function usePa(proc, ...args) {
-  const [argsLength] = useState(args.length);
-  if (argsLength !== args.length) {
-    throw Error("expects number of args be constant");
-  }
-
-  const memoArgs = useMemo(() => args, args);
-  return useMemo(() => pa(proc, ...memoArgs), [proc, memoArgs]);
+  return useMemo(() => pa(proc, ...args), [proc, ...args]);
 }
 
 export function useXpa(proc, ...args) {
-  const [argsLength] = useState(args.length);
-  if (argsLength !== args.length) {
-    throw Error("expects number of args be constant");
-  }
-
-  const memoArgs = useMemo(() => args, args);
-  return useMemo(() => xpa(proc, ...memoArgs), [proc, memoArgs]);
+  return useMemo(() => xpa(proc, ...args), [proc, ...args]);
 }
 
 export function usePipe(...procs) {
-  const [procsLength] = useState(procs.length);
-  if (procsLength !== procs.length) {
-    throw Error("expects number of procs be constant");
-  }
-
   return useMemo(() => pipe(...procs), procs);
 }
 
 export function useCmp(...procs) {
-  const [procsLength] = useState(procs.length);
-  if (procsLength !== procs.length) {
-    throw Error("expects number of procs be constant");
-  }
-
   return useMemo(() => cmp(...procs), procs);
 }

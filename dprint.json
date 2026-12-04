@@ -5,8 +5,9 @@
     "quoteProps": "consistent",
     "arrowFunction.useParentheses": "force",
     "module.importGroups": [
-      { "match": "builtin" },
+      { "match": ["builtin", { "pattern": "react" }] },
       { "match": "external" },
+      { "match": [{ "pattern": "funcfunc/**" }, { "pattern": "funcfunc-react/**" }] },
       { "match": ["parent", "sibling"] }
     ],
     "module.blankLinesAfterImports": 2

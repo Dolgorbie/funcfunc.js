@@ -1,5 +1,6 @@
-import { Chan } from "funcfunc/chan/core";
 import { useEffect, useState } from "react";
+
+import { Chan } from "funcfunc/chan/core";
 
 
 export function useChan(init, initFn = void 0) {
