@@ -10,20 +10,20 @@ export function delegate(principalClass, agentName, methodNames) {
       case "number":
       case "string":
       case "symbol": {
-        principalClass.prototype[nameI] = function (...args) {
+        principalClass.prototype[nameI] = function(...args) {
           return this[agentName][nameI](...args);
-        }
+        };
         break;
       }
       case "object": {
-        const fromNameArray = Object.keys(nameI)
+        const fromNameArray = Object.keys(nameI);
         const nFromNames = fromNameArray.length;
         for (let j = 0; j < nFromNames; ++j) {
           const fromName = fromNameArray[j];
           const toName = nameI[fromName];
-          principalClass.prototype[fromName] = function (...args) {
+          principalClass.prototype[fromName] = function(...args) {
             return this[agentName][toName](...args);
-          }
+          };
         }
         break;
       }

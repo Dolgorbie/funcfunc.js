@@ -1,11 +1,12 @@
 import { chain, path } from "funcfunc/lens";
 
+
 export const INITIAL_MESSAGE_LIST = {
   messageList: {
     contents: {},
-    ids: []
+    ids: [],
   },
-}
+};
 
 export const messageListLens = path(["messageList"]);
 export const contentsLens = path(["contents"]);

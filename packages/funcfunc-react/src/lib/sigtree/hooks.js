@@ -2,7 +2,9 @@ import { view } from "funcfunc/lens";
 import { every2 } from "funcfunc/sequence/array-utils";
 import { atom, deref, effect, focus, release, retain, track } from "funcfunc/sigtree/core";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+
 import { usePath } from "../optical/hooks";
+
 
 export function useAtom(init, initFn = void 0) {
   const [sig] = useState(() => atom(initFn === void 0 ? init : initFn(init)));
@@ -18,7 +20,7 @@ export function useSigEffect(handler, depSigs) {
     stateRef.current = {
       _eff: effect((...args) => handlerRef.current(...args), ...depSigs),
       _deps: depSigs,
-    }
+    };
   }
 
   const { current } = stateRef;
@@ -44,7 +46,7 @@ export function useUnsyncedValue(sig) {
   if (_sig === sig) {
     result = _value;
   } else {
-    setState({ _sig: sig, _value: (result = deref(sig)) });
+    setState({ _sig: sig, _value: result = deref(sig) });
   }
 
   useSigEffect((nextVal) => {
@@ -61,7 +63,6 @@ export function useValue(sig) {
     return () => {
       release(eff);
     };
-
   }, [sig]);
 
   const getSnapshot = useCallback(() => {
@@ -80,7 +81,7 @@ export function useTrack(handler, depSigs) {
     stateRef.current = {
       _sig: track((...args) => handlerRef.current(...args), ...depSigs),
       _deps: depSigs,
-    }
+    };
   }
 
   const { current } = stateRef;
@@ -116,7 +117,7 @@ export function usePathFocus(depPath, depSig) {
 }
 
 export function useDirectRef(sig, mappings) {
-  const [memoMappings] = useState(mappings)
+  const [memoMappings] = useState(mappings);
 
   return useCallback((dom) => {
     const props = Object.keys(memoMappings);
@@ -176,7 +177,7 @@ function replaceAttr(dom, param, value) {
 
 export function useLifeCycle(sig) {
   useEffect(() => {
-    retain(sig)
+    retain(sig);
     return () => {
       release(sig);
     };

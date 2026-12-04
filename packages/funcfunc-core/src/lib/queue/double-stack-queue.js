@@ -1,5 +1,6 @@
 import { fail, isSuccess, orDefault } from "../failable";
 
+
 const _deleteMark = Symbol("delete mark");
 
 export class DStackQueue {
@@ -11,7 +12,7 @@ export class DStackQueue {
   }
 
   get capacity() {
-    return Number.POSITIVE_INFINITY
+    return Number.POSITIVE_INFINITY;
   }
 
   get filled() {

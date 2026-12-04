@@ -1,6 +1,7 @@
 import { is } from "../asfunc";
 import { car, cdr, isPair, lastPair, lflatMap1, listOf, lmap1, lsome1, setCdr } from "../sequence/list";
 
+
 export function multi({ dispatch, defaultImpl = _defaultImpl }) {
   const implMap = new Map();
 
@@ -26,7 +27,7 @@ export function multi({ dispatch, defaultImpl = _defaultImpl }) {
 export function derive(child, parent) {
   let hier = _hierarchy.get(child);
   if (hier == null) {
-    _hierarchy.set(child, (hier = listOf(child)));
+    _hierarchy.set(child, hier = listOf(child));
   }
 
   const parents = lmap1(car, cdr(hier));
@@ -37,7 +38,7 @@ export function derive(child, parent) {
 
   let parentHier = _hierarchy.get(parent);
   if (parentHier == null) {
-    _hierarchy.set(parent, (parentHier = listOf(parent)));
+    _hierarchy.set(parent, parentHier = listOf(parent));
   }
 
   setCdr(lastPair(hier), listOf(parentHier));

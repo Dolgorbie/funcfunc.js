@@ -3,6 +3,7 @@ import { RingQueue } from "./queue/ring-queue";
 import { forEach1 } from "./sequence/array-utils";
 import { gfilter } from "./sequence/iterator-utils";
 
+
 export function ado(func, { retry = {}, timeout, signal: exSignal } = {}) {
   const run = (retryCount) => {
     const abortCtrl = new AbortController();
@@ -33,7 +34,6 @@ export function ado(func, { retry = {}, timeout, signal: exSignal } = {}) {
         }
       }
     });
-
   };
 
   return run(retry.count ?? 0);
@@ -41,7 +41,7 @@ export function ado(func, { retry = {}, timeout, signal: exSignal } = {}) {
 
 export async function withAnySignals(signals, proc) {
   const sigArray = [...gfilter((s) => s != null, signals)];
-  forEach1(s => s.throwIfAborted(), sigArray);
+  forEach1((s) => s.throwIfAborted(), sigArray);
 
   const abortCtrl = new AbortController();
   const { signal } = abortCtrl;
@@ -138,7 +138,7 @@ class _ClocksAsyncIter {
       return;
     }
     _dateQueue.push(new Date());
-  }
+  };
 
   _handleAbort = () => {
     clearInterval(this._intervalId);
@@ -151,7 +151,7 @@ class _ClocksAsyncIter {
     while (_dateQueue.size > 0) {
       _dateQueue.pop();
     }
-  }
+  };
 }
 
 export function postpone(proc, { args = [], signal } = {}) {

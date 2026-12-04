@@ -1,6 +1,8 @@
 import { useAtom } from "funcfunc-react/sigtree/hooks";
+
 import { INITIAL_MESSAGE_LIST } from "../message-list/domain";
 import { AppDbContext } from "./internal/context";
+
 
 const INITIAL_DB = {
   ...INITIAL_MESSAGE_LIST,
@@ -9,5 +11,5 @@ const INITIAL_DB = {
 
 export default function AppDbProvider({ children }) {
   const db = useAtom(INITIAL_DB);
-  return <AppDbContext value={db}>{children}</AppDbContext>
+  return <AppDbContext value={db}>{children}</AppDbContext>;
 }

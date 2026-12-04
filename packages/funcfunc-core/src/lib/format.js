@@ -1,4 +1,3 @@
-
 export function fm(strs, ...toStrFuncs) {
   const toStrFuncsLength = toStrFuncs.length;
   const resTemplate = new Array(strs.length + toStrFuncsLength).fill("");
@@ -21,30 +20,33 @@ export const boolean = fm.b = function boolean(
   {
     precision = void 0,
     width = void 0,
-  } = {}) {
+  } = {},
+) {
   return (args) => {
     const value = _findValue(prop, args);
     return _applyWidth(!!value + "", precision, width);
   };
-}
+};
 
 export const string = fm.s = function string(
   prop,
   {
     precision = void 0,
     width = void 0,
-  } = {}) {
+  } = {},
+) {
   return (args) => {
     const value = _findValue(prop, args);
     return _applyWidth(String(value), precision, width);
   };
-}
+};
 
 export const character = fm.c = function character(
   prop,
   {
     width = void 0,
-  } = {}) {
+  } = {},
+) {
   return (args) => {
     const value = _findValue(prop, args);
     if (typeof value !== "number") {
@@ -53,7 +55,7 @@ export const character = fm.c = function character(
 
     return _applyWidth(String.fromCodePoint(value), void 0, width);
   };
-}
+};
 
 export const digits = fm.d = function digits(
   prop,
@@ -61,7 +63,8 @@ export const digits = fm.d = function digits(
     width = void 0,
     sign = void 0,
     group = false,
-  } = {}) {
+  } = {},
+) {
   return (args) => {
     let value = _findValue(prop, args);
     if (typeof value !== "number") {
@@ -140,7 +143,7 @@ export const octal = fm.o = function octal(
   {
     width = void 0,
     indicator = false,
-  } = {}
+  } = {},
 ) {
   return (args) => {
     let value = _findValue(prop, args);
@@ -216,6 +219,6 @@ function _strSignOf(value, forceSign, leadingSpace) {
 
   return value < 0 ? "-"
     : forceSign ? "+"
-      : leadingSpace ? " "
-        : "";
+    : leadingSpace ? " "
+    : "";
 }

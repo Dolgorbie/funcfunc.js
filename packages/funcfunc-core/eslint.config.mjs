@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 
+
 export default defineConfig([
   {
     files: ["**/*.{js,mjs,cjs}"],
@@ -12,8 +13,8 @@ export default defineConfig([
       "no-unused-vars": ["error", {
         varsIgnorePattern: "^_",
         argsIgnorePattern: "^_",
-        caughtErrorsIgnorePattern: "^_"
-      }]
-    }
+        caughtErrorsIgnorePattern: "^_",
+      }],
+    },
   },
 ]);

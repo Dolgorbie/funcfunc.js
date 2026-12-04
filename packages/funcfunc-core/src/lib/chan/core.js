@@ -2,6 +2,7 @@ import { asyncAttempt, fail, isSuccess } from "../failable";
 import { DStackQueue } from "../queue/double-stack-queue";
 import { every1, map1 } from "../sequence/array-utils";
 
+
 const _eoc = Symbol("end of chan");
 
 export function isEndOfChan(value) {
@@ -43,7 +44,7 @@ export function xtake(signal, chan) {
 export async function alts(chans) {
   const { length } = chans;
 
-  const offset = Math.random() * length | 0
+  const offset = Math.random() * length | 0;
   let countEOC = 0;
   for (let i = 0; i < length; ++i) {
     const chan = chans[(i + offset) % length];
@@ -144,17 +145,17 @@ export class Chan {
         _postContQueue.delete(postContQueueItem);
         signal.removeEventListener("abort", _cancel);
         reject(signal.reason);
-      }
+      };
 
       const _customResolve = () => {
         signal.removeEventListener("abort", _cancel);
         resolve();
-      }
+      };
 
       const _customReject = (reason) => {
         signal.removeEventListener("abort", _cancel);
         reject(reason);
-      }
+      };
 
       const postContQueueItem = { _value: value, _resolve: _customResolve, _reject: _customReject };
       signal.addEventListener("abort", _cancel, { once: true });
@@ -218,12 +219,12 @@ export class Chan {
         _takeContQueue.delete(_customResolve);
         signal.removeEventListener("abort", _cancel);
         reject(signal.reason);
-      }
+      };
 
       const _customResolve = (value) => {
         signal.removeEventListener("abort", _cancel);
         resolve(value);
-      }
+      };
 
       signal.addEventListener("abort", _cancel, { once: true });
       _takeContQueue.add(_customResolve);
@@ -255,7 +256,7 @@ export class Chan {
 
     this._closeHooks.forEach((callback) => {
       try {
-        callback(this)
+        callback(this);
       } catch (error) {
         console.error("exeption thrown while chan is cleaning up", error);
       }
@@ -272,7 +273,7 @@ export class Chan {
   }
 
   async *toAsyncIter() {
-    for (; ;) {
+    for (;;) {
       const value = await this.take();
       if (isEndOfChan(value)) {
         return;

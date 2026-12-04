@@ -1,6 +1,7 @@
 import { ado, sleep } from "../richasync";
 import { atom, effect, swap } from "./core";
 
+
 export function autoPromiseAtom(promise) {
   const res = atom({
     status: "pending",
@@ -26,7 +27,10 @@ export function queryEffect(targetNode, { proc, depNodes, refresh, ...adoOpts })
 
     const loop = async () => {
       try {
-        const promise = ado(async (params) => proc({ ...params, args: deps }), { ...adoOpts, signal: abortCtrl.signal });
+        const promise = ado(async (params) => proc({ ...params, args: deps }), {
+          ...adoOpts,
+          signal: abortCtrl.signal,
+        });
         swap(targetNode, (prev) => ({ ...prev, status: "pending", promise }));
 
         const value = await promise;

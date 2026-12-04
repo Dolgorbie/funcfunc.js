@@ -1,7 +1,7 @@
 const _REASON = Symbol("reason");
 
 export function fail(reason) {
-  return { [_REASON]: reason }
+  return { [_REASON]: reason };
 }
 
 const _NOTHING = { [_REASON]: [] };
@@ -12,10 +12,14 @@ export function nothing() {
 
 export function attempt(proc, ...args) {
   switch (args.length) {
-    case 0: return attempt0(proc);
-    case 1: return attempt1(proc, args[0]);
-    case 2: return attempt2(proc, args[0], args[1]);
-    default: return _attemptN(proc, ...args);
+    case 0:
+      return attempt0(proc);
+    case 1:
+      return attempt1(proc, args[0]);
+    case 2:
+      return attempt2(proc, args[0], args[1]);
+    default:
+      return _attemptN(proc, ...args);
   }
 }
 
@@ -83,9 +87,12 @@ export function reasonOf(failure) {
 
 export function flmap(proc, failable0, ...failables) {
   switch (failables.length) {
-    case 0: return flmap1(proc, failable0);
-    case 1: return flmap2(proc, failable0, failables[0]);
-    default: return _flmapN(proc, failable0, failables);
+    case 0:
+      return flmap1(proc, failable0);
+    case 1:
+      return flmap2(proc, failable0, failables[0]);
+    default:
+      return _flmapN(proc, failable0, failables);
   }
 }
 
@@ -127,9 +134,12 @@ function _flmapN(proc, failable0, failables) {
 
 export function tryMap(proc, failable0, ...failables) {
   switch (failables.length) {
-    case 0: return tryMap1(proc, failable0);
-    case 1: return tryMap2(proc, failable0, failables[0]);
-    default: return _tryMapN(proc, failable0, failables);
+    case 0:
+      return tryMap1(proc, failable0);
+    case 1:
+      return tryMap2(proc, failable0, failables[0]);
+    default:
+      return _tryMapN(proc, failable0, failables);
   }
 }
 
@@ -137,7 +147,7 @@ export function tryMap1(proc, failable0) {
   try {
     return flmap1(proc, failable0);
   } catch (error) {
-    return fail(error)
+    return fail(error);
   }
 }
 
@@ -194,8 +204,10 @@ export function allSettled(failables) {
   }
 
   switch (acc.length) {
-    case 0: return failables;
-    case 1: return acc[0];
+    case 0:
+      return failables;
+    case 1:
+      return acc[0];
     default: {
       const { length } = acc;
       for (let i = 0; i < length; ++i) {
@@ -218,8 +230,10 @@ export function any(failables) {
 
   const { length } = acc;
   switch (length) {
-    case 0: return nothing();
-    case 1: return acc[0];
+    case 0:
+      return nothing();
+    case 1:
+      return acc[0];
     default: {
       for (let i = 0; i < length; ++i) {
         acc[i] = acc[i][_REASON];

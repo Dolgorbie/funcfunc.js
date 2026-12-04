@@ -2,6 +2,7 @@ import { isPlainObject as isPlainObjectImpl } from "../asfunc";
 import { fail, isFailed, isSuccess, nothing, reasonOf } from "../failable";
 import { map1I } from "../sequence/array-utils";
 
+
 export class ValidationError extends Error {
   constructor(detail, ...args) {
     super(...args);
@@ -44,9 +45,12 @@ export function vallSettled(validators) {
     }
 
     switch (failures.length) {
-      case 0: return tmp;
-      case 1: return failures[0];
-      default: return fail(map1I(failures, reasonOf, failures));
+      case 0:
+        return tmp;
+      case 1:
+        return failures[0];
+      default:
+        return fail(map1I(failures, reasonOf, failures));
     }
   };
 }
@@ -65,8 +69,10 @@ export function vany(validators) {
 
     const { length } = failures;
     switch (length) {
-      case 0: return nothing();
-      case 1: return failures[0];
+      case 0:
+        return nothing();
+      case 1:
+        return failures[0];
       default: {
         return fail(map1I(failures, reasonOf, failures));
       }
@@ -76,16 +82,18 @@ export function vany(validators) {
 
 export function vnot(validator) {
   return (target, detail) => {
-    return isFailed(validator(target, detail)) ? target : fail(new ValidationError({ ...detail, validator: tmp[name] }, message));
-  }
+    return isFailed(validator(target, detail)) ? target
+      : fail(new ValidationError({ ...detail, validator: tmp[name] }, message));
+  };
 }
 
 export function isTypeof(type) {
-  const name = `isTypeof-${type}`
+  const name = `isTypeof-${type}`;
   const tmp = {
     [name]: (target, detail) => {
-      return typeof target === type ? target : fail(new ValidationError({ ...detail, validator: tmp[name] }, `expects ${type}, but got ${typeof target}`));
-    }
+      return typeof target === type ? target
+        : fail(new ValidationError({ ...detail, validator: tmp[name] }, `expects ${type}, but got ${typeof target}`));
+    },
   };
   return tmp[name];
 }
@@ -142,7 +150,7 @@ export function isObject() {
 export function isPlainObject() {
   return (target, detail) => {
     return isPlainObjectImpl(target) ? target : fail(new ValidationError(detail, "expects plain object"));
-  }
+  };
 }
 
 export function isArray() {

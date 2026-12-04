@@ -1,10 +1,10 @@
 import { cmp, methodF, newF, pa, pipe, refF, xpa } from "funcfunc/core";
 import { useMemo, useState } from "react";
 
+
 export function useMethodF(method) {
   return useMemo(() => methodF(method), [method]);
 }
-
 
 export function useRefF(methodName) {
   return useMemo(() => refF(methodName), [methodName]);

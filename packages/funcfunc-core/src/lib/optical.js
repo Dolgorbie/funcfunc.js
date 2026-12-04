@@ -3,6 +3,7 @@ import { fail, isFailed, nothing } from "./failable";
 import { map1, reduce2 } from "./sequence/array-utils";
 import { gflatMap1, gmap1 } from "./sequence/iterator-utils";
 
+
 export class OptBase {
   view(_target) {
     throw Error("not implemented");
@@ -280,7 +281,7 @@ export function chainOpt(opts) {
         throw TypeError("not an opt");
       }
       return opt instanceof _ChainOpt ? opt._opts : [opt];
-    }, opts)
+    }, opts),
   ];
 
   switch (opts.length) {
@@ -323,7 +324,7 @@ export function multiOpt(opts) {
         throw TypeError("not an opt");
       }
       return opt instanceof _MultiOpt ? opt._opts : [opt];
-    }, opts)
+    }, opts),
   ];
 
   switch (opts.length) {

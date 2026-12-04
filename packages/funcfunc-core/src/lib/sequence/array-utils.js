@@ -1,6 +1,7 @@
 import { toUInt } from "../asfunc";
 import { refP } from "../core";
 
+
 // helpers ================
 
 function _lengthMin(array0, arrays) {
@@ -95,9 +96,12 @@ export function dropRight(count, array) {
 
 export function flat(arrays) {
   switch (arrays.length) {
-    case 0: return arrays;
-    case 1: return arrays[0];
-    default: return _flat(arrays);
+    case 0:
+      return arrays;
+    case 1:
+      return arrays[0];
+    default:
+      return _flat(arrays);
   }
 }
 
@@ -193,9 +197,12 @@ export function unique(array) {
 
 export function map(proc, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return map1(proc, array0);
-    case 1: return map2(proc, array0, arrays[0]);
-    default: return _mapN(proc, array0, arrays);
+    case 0:
+      return map1(proc, array0);
+    case 1:
+      return map2(proc, array0, arrays[0]);
+    default:
+      return _mapN(proc, array0, arrays);
   }
 }
 
@@ -218,9 +225,12 @@ function _mapN(proc, array0, arrays) {
 
 export function mapI(dst, proc, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return map1I(dst, proc, array0);
-    case 1: return map1I(dst, proc, array0, arrays[0]);
-    default: return _mapNI(dst, proc, array0, arrays);
+    case 0:
+      return map1I(dst, proc, array0);
+    case 1:
+      return map1I(dst, proc, array0, arrays[0]);
+    default:
+      return _mapNI(dst, proc, array0, arrays);
   }
 }
 
@@ -251,9 +261,12 @@ function _mapNI(dst, proc, array0, arrays) {
 
 export function flatMap(proc, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return flatMap1(proc, array0);
-    case 1: return flatMap2(proc, array0, arrays[0]);
-    default: return _flatMapN(proc, array0, arrays);
+    case 0:
+      return flatMap1(proc, array0);
+    case 1:
+      return flatMap2(proc, array0, arrays[0]);
+    default:
+      return _flatMapN(proc, array0, arrays);
   }
 }
 
@@ -300,9 +313,12 @@ function _flatMapN(proc, array0, arrays) {
 
 export function mapMulti(proc, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return mapMulti1(proc, array0);
-    case 1: return mapMulti2(proc, array0, arrays[0]);
-    default: return _mapMultiN(proc, array0, arrays);
+    case 0:
+      return mapMulti1(proc, array0);
+    case 1:
+      return mapMulti2(proc, array0, arrays[0]);
+    default:
+      return _mapMultiN(proc, array0, arrays);
   }
 }
 
@@ -357,9 +373,12 @@ export function _mapMultiN(proc, array0, arrays) {
 
 export function reduce(proc, init, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return reduce1(proc, init, array0);
-    case 1: return reduce2(proc, init, array0, arrays[0]);
-    default: return _reduceN(proc, init, array0, arrays);
+    case 0:
+      return reduce1(proc, init, array0);
+    case 1:
+      return reduce2(proc, init, array0, arrays[0]);
+    default:
+      return _reduceN(proc, init, array0, arrays);
   }
 }
 
@@ -395,9 +414,12 @@ function _reduceN(proc, init, array0, arrays) {
 
 export function reduceRight(proc, init, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return reduceRight1(proc, init, array0);
-    case 1: return reduceRight2(proc, init, array0, arrays[0]);
-    default: return _reduceRightN(proc, init, array0, arrays);
+    case 0:
+      return reduceRight1(proc, init, array0);
+    case 1:
+      return reduceRight2(proc, init, array0, arrays[0]);
+    default:
+      return _reduceRightN(proc, init, array0, arrays);
   }
 }
 
@@ -429,9 +451,12 @@ function _reduceRightN(proc, init, array0, arrays) {
 
 export function forEach(proc, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return forEach1(proc, array0);
-    case 1: return forEach2(proc, array0, arrays[0]);
-    default: return _forEachN(proc, array0, arrays);
+    case 0:
+      return forEach1(proc, array0);
+    case 1:
+      return forEach2(proc, array0, arrays[0]);
+    default:
+      return _forEachN(proc, array0, arrays);
   }
 }
 
@@ -460,9 +485,12 @@ function _forEachN(proc, array0, arrays) {
 
 export function every(pred, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return every1(pred, array0);
-    case 1: return every2(pred, array0, arrays[0]);
-    default: return _everyN(pred, array0, arrays);
+    case 0:
+      return every1(pred, array0);
+    case 1:
+      return every2(pred, array0, arrays[0]);
+    default:
+      return _everyN(pred, array0, arrays);
   }
 }
 
@@ -506,9 +534,12 @@ function _everyN(pred, array0, arrays) {
 
 export function some(pred, array0, ...arrays) {
   switch (arrays.length) {
-    case 0: return some1(pred, array0);
-    case 1: return some2(pred, array0, arrays[0]);
-    default: return _someN(pred, array0, arrays);
+    case 0:
+      return some1(pred, array0);
+    case 1:
+      return some2(pred, array0, arrays[0]);
+    default:
+      return _someN(pred, array0, arrays);
   }
 }
 

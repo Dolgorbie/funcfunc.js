@@ -1,16 +1,21 @@
-import terser from "@rollup/plugin-terser";
 import { globSync } from "node:fs";
-import { extname, join, relative, } from "node:path";
+import { extname, join, relative } from "node:path";
+
+import terser from "@rollup/plugin-terser";
 import { defineConfig } from "rollup";
+
 
 const libbasedir = join(import.meta.dirname, "/src/lib");
 const libfiles = globSync(
   ["**/*.js", "**/*.jsx"].map((p) => join(libbasedir, p)),
-  { exclude: ["/**/*.test.js", "/**/*.test.jsx"] });
+  { exclude: ["/**/*.test.js", "/**/*.test.jsx"] },
+);
 const libentries = Object.fromEntries(
   libfiles.map((path) => [
     relative(libbasedir, path.substring(0, path.length - extname(path).length)),
-    path]));
+    path,
+  ]),
+);
 
 export default defineConfig([
   {

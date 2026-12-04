@@ -2,6 +2,7 @@ import { toUInt } from "../asfunc";
 import { refF } from "../core";
 import { arrayOf, map1I } from "./array-utils";
 
+
 // helpers ================
 
 function _safeReturn(iter) {
@@ -30,7 +31,7 @@ export function grepeat(count, value) {
 }
 
 function* _grepeatInf(value) {
-  for (; ;) {
+  for (;;) {
     yield value;
   }
 }
@@ -49,7 +50,7 @@ export function giota(count, start = 0, step = 1) {
 }
 
 function* _giotaInf(start, step) {
-  for (let i = 0; ; ++i) {
+  for (let i = 0;; ++i) {
     yield step * i + start;
   }
 }
@@ -59,7 +60,6 @@ function* _giotaFinite(count, start, step) {
     yield step * i + start;
   }
 }
-
 
 export function* gunfold(gen, seed, tailGen = void 0) {
   let res;
@@ -95,7 +95,7 @@ export function* gdrop(count, iter) {
   try {
     let res;
     for (let i = 0; i < count; ++i) {
-      res = iter.next()
+      res = iter.next();
       if (res.done) {
         return;
       }
@@ -206,9 +206,12 @@ export function* gunique(iter) {
 
 export function gmap(proc, iter0, ...iters) {
   switch (iters.length) {
-    case 0: return gmap1(proc, iter0);
-    case 1: return gmap2(proc, iter0, iters[0]);
-    default: return _gmapN(proc, iter0, iters);
+    case 0:
+      return gmap1(proc, iter0);
+    case 1:
+      return gmap2(proc, iter0, iters[0]);
+    default:
+      return _gmapN(proc, iter0, iters);
   }
 }
 
@@ -259,9 +262,12 @@ function* _gmapN(proc, iter0, iters) {
 
 export function gflatMap(proc, iter0, ...iters) {
   switch (iters.length) {
-    case 0: return gflatMap1(proc, iter0);
-    case 1: return gflatMap2(proc, iter0, iters[0]);
-    default: return _gflatMapN(proc, iter0, iters);
+    case 0:
+      return gflatMap1(proc, iter0);
+    case 1:
+      return gflatMap2(proc, iter0, iters[0]);
+    default:
+      return _gflatMapN(proc, iter0, iters);
   }
 }
 
@@ -314,9 +320,12 @@ function* _gflatMapN(proc, iter0, iters) {
 
 export function greduce(proc, init, iter0, ...iters) {
   switch (iters.length) {
-    case 0: return greduce1(proc, init, iter0);
-    case 1: return greduce2(proc, init, iter0, iters[0]);
-    default: return _greduceN(proc, init, iter0, iters);
+    case 0:
+      return greduce1(proc, init, iter0);
+    case 1:
+      return greduce2(proc, init, iter0, iters[0]);
+    default:
+      return _greduceN(proc, init, iter0, iters);
   }
 }
 
@@ -428,9 +437,12 @@ function _gforEachN(proc, iter0, iters) {
 
 export function gevery(pred, iter0, ...iters) {
   switch (iters.length) {
-    case 0: return gevery1(pred, iter0);
-    case 1: return gevery2(pred, iter0, iters[0]);
-    default: return _geveryN(pred, iter0, iters);
+    case 0:
+      return gevery1(pred, iter0);
+    case 1:
+      return gevery2(pred, iter0, iters[0]);
+    default:
+      return _geveryN(pred, iter0, iters);
   }
 }
 
@@ -496,9 +508,12 @@ function _geveryN(pred, iter0, iters) {
 
 export function gsome(pred, iter0, ...iters) {
   switch (iters.length) {
-    case 0: return gsome1(pred, iter0);
-    case 1: return gsome2(pred, iter0, iters[0]);
-    default: return _gsomeN(pred, iter0, iters);
+    case 0:
+      return gsome1(pred, iter0);
+    case 1:
+      return gsome2(pred, iter0, iters[0]);
+    default:
+      return _gsomeN(pred, iter0, iters);
   }
 }
 

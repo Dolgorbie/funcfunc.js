@@ -2,6 +2,7 @@ import { DStackQueue } from "../queue/double-stack-queue";
 import { gmap1 } from "../sequence/iterator-utils";
 import { Chan, isEndOfChan } from "./core";
 
+
 export function merge(options) {
   const toChan = new Chan(options);
   const fromChanMap = new Map();
@@ -29,7 +30,7 @@ export function merge(options) {
       if (fromChanMap.has(chan)) {
         return;
       }
-      const ctrl = new AbortController()
+      const ctrl = new AbortController();
       fromChanMap.set(chan, ctrl);
       run(chan, ctrl.signal);
     },
@@ -89,7 +90,6 @@ export function mult(fromChan) {
   };
 }
 
-
 export function toPort(srcChan, port, portMeta, { signal }) {
   let capacity = 0;
   let buffer = new DStackQueue();
@@ -136,7 +136,7 @@ export function toPort(srcChan, port, portMeta, { signal }) {
   };
 
   (async () => {
-    for (; ;) {
+    for (;;) {
       const value = await portMetaChan.take();
 
       if (isEndOfChan(value)) {

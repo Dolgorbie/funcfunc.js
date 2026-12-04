@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { atom, deref, effect, release, reset, retain, swap } from "./core";
+
 
 describe("atom", () => {
   it("should deref", () => {
@@ -29,7 +31,7 @@ describe("atom", () => {
 describe("effect", () => {
   it("should be called", () => {
     const value = { a: "a" };
-    const after = { b: "b" }
+    const after = { b: "b" };
     const root = atom(value);
 
     const acc = [];

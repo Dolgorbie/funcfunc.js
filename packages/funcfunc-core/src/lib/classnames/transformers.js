@@ -1,5 +1,6 @@
 import { isPlainObject } from "../asfunc";
 
+
 export function omitFalsy(name) {
   return name || [];
 }
@@ -9,7 +10,7 @@ export function collectActiveKeys(name, isActive = Boolean) {
     return name;
   }
 
-  const keys = Object.keys(name)
+  const keys = Object.keys(name);
   const acc = new Array(keys.length);
   let i = 0;
   for (const k of keys) {

@@ -1,5 +1,6 @@
 import { isNull, isUndef } from "./asfunc";
 
+
 export { isNull, isUndef };
 
 export function isNullish(x) {

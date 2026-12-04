@@ -2,6 +2,7 @@ import { reduce1 } from "./array-utils";
 import { greduce1 } from "./iterator-utils";
 import { cons, lreverseI, nil } from "./list";
 
+
 // core ================
 
 class _Stopped {
@@ -225,7 +226,7 @@ function _finalXform({ rf, stop }) {
 
     stop: (acc) => {
       throw new _Stopped(stop(acc));
-    }
+    },
   };
 }
 
@@ -240,7 +241,7 @@ const _toArrayOp = {
 
   stop: (result) => {
     return [...result].reverse();
-  }
+  },
 };
 
 export function toList(xform, iter) {
@@ -254,5 +255,5 @@ const _toListOp = {
 
   stop: (result) => {
     return lreverseI(result);
-  }
+  },
 };

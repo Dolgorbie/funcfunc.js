@@ -1,11 +1,11 @@
-import babel from '@rolldown/plugin-babel'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import { defineConfig, loadEnv } from 'vite'
+import babel from "@rolldown/plugin-babel";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { defineConfig, loadEnv } from "vite";
+
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-
-  const env = loadEnv(mode, process.cwd(), "")
+  const env = loadEnv(mode, process.cwd(), "");
 
   return {
     base: env.BASE,
@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
 
     plugins: [
       react(),
-      babel({ presets: [reactCompilerPreset()] })
+      babel({ presets: [reactCompilerPreset()] }),
     ],
-  }
-})
+  };
+});

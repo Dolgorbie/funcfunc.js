@@ -1,5 +1,6 @@
 import { every2, forEach1, map1 } from "../sequence/array-utils";
 
+
 const _ST_DISABLED = 0;
 const _ST_FRESH = 1;
 const _ST_STALE = 2;
@@ -156,7 +157,6 @@ class _Atom {
   }
 
   /**
-   *
    * @param {(...xs: any[]) => any} toNext
    * @param  {...any} args
    * @returns {{ _root:_Atom, _changed:boolean }}

@@ -1,12 +1,13 @@
 import { toUInt } from "../asfunc";
 
+
 // core ================
 
 export const nil = {
   [Symbol.iterator]() {
     return new _ListIter(this);
-  }
-}
+  },
+};
 
 export function isNil(x) {
   return x === nil;

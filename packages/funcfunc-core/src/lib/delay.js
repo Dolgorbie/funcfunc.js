@@ -1,5 +1,6 @@
 import { constant } from "./core";
 
+
 export class Delayed {
   constructor(content) {
     this._content = content;

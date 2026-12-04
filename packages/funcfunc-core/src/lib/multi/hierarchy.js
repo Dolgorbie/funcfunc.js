@@ -2,25 +2,26 @@ import { pa2 } from "../core";
 import { map1 } from "../delay";
 import { lconcatI, lforEach1, listOf } from "../sequence/list";
 
+
 export class Hierarchy {
   _superToSub = new Map();
   _subToSuper = new Map();
   _deriveListMap = new Map();
 
-  constructor() { }
+  constructor() {}
 
   derive(sub, sup) {
-    const { _superToSub, _subToSuper } = this
+    const { _superToSub, _subToSuper } = this;
 
     let registeredSubs = _superToSub.get(sup);
     if (registeredSubs == null) {
-      _superToSub.set(sup, (registeredSubs = []));
+      _superToSub.set(sup, registeredSubs = []);
     }
     registeredSubs.push(sub);
 
     let registeredSups = _subToSuper.get(sub);
     if (registeredSups == null) {
-      _subToSuper.set(sub, (registeredSups = []));
+      _subToSuper.set(sub, registeredSups = []);
     }
     registeredSups.push(sup);
 
@@ -37,7 +38,7 @@ export class Hierarchy {
       return;
     }
 
-    lforEach1((sub) => this.resetRankList(sub), subs)
+    lforEach1((sub) => this.resetRankList(sub), subs);
   }
 
   findSupers(target) {
@@ -45,7 +46,7 @@ export class Hierarchy {
 
     let result = _deriveListMap.get(target);
     if (result == null) {
-      _deriveListMap.set(target, (result = _sort(this._subToSuper, target)))
+      _deriveListMap.set(target, result = _sort(this._subToSuper, target));
     }
 
     return result;
@@ -69,5 +70,5 @@ function _sortImpl(visitSet, relMap, target) {
     return listOf(target);
   }
 
-  return lconcatI(target, ...map1(pa2(_sortImpl, visitSet, relMap), relatives))
+  return lconcatI(target, ...map1(pa2(_sortImpl, visitSet, relMap), relatives));
 }

@@ -3,7 +3,7 @@ export function createClassNamesCombinator({ transformers = [], aggregator = def
     const acc = [];
     _loopNames(acc, transformers, 0, names);
     return aggregator(acc);
-  }
+  };
 }
 
 function _loopNames(acc, transformers, offsetTranses, names) {

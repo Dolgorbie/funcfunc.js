@@ -1,0 +1,36 @@
+{
+  "typescript": {
+    "singleBodyPosition": "sameLine",
+    "conditionalExpression.linePerExpression": false,
+    "quoteProps": "consistent",
+    "arrowFunction.useParentheses": "force",
+    "module.importGroups": [
+      { "match": "builtin" },
+      { "match": "external" },
+      { "match": ["parent", "sibling"] }
+    ],
+    "module.blankLinesAfterImports": 2
+  },
+  "json": {
+    "trailingCommas": "never"
+  },
+  "malva": {
+    "printWidth": 120,
+    "hexColorLength": "long",
+    "blockSelectorLinebreak": "always",
+    "declarationOrder": "smacss"
+  },
+  "markup": {
+    "printWidth": 120
+  },
+  "excludes": [
+    "**/node_modules",
+    "**/*-lock.json"
+  ],
+  "plugins": [
+    "npm:@dprint/typescript@0.103.1",
+    "npm:@dprint/json@0.27.0",
+    "npm:dprint-plugin-malva@0.16.1",
+    "npm:dprint-plugin-markup@0.28.0"
+  ]
+}

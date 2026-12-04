@@ -1,6 +1,7 @@
 import { toUInt } from "../asfunc";
 import { car, cdr, cons, isPair, listOf, nil, zcons } from "./list";
 
+
 // creation ================
 
 export { listOf as zlistOf } from "./list";
@@ -91,9 +92,12 @@ export function zflat(listOfList) {
 
 export function zconcat(list0, ...lists) {
   switch (lists.length) {
-    case 0: return list0;
-    case 1: return zconcat2(list0, () => lists[0]);
-    default: return zconcat2(list0, () => _zconcatN(0, lists));
+    case 0:
+      return list0;
+    case 1:
+      return zconcat2(list0, () => lists[0]);
+    default:
+      return zconcat2(list0, () => _zconcatN(0, lists));
   }
 }
 
@@ -210,10 +214,7 @@ export function zunique(list) {
   return loop(list);
 }
 
-export {
-  ldropWhile as zdropWhile,
-  lfindTail as zfindTail
-} from "./list";
+export { ldropWhile as zdropWhile, lfindTail as zfindTail } from "./list";
 
 // mapping ================
 

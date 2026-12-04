@@ -1,5 +1,5 @@
 export class Cache {
-  _weak = new WeakMap()
+  _weak = new WeakMap();
   _strong = new Map();
   _mzeroValue = null;
 
@@ -54,7 +54,7 @@ export class Cache {
             this._mzeroValue = new WeakRef(value);
             break;
           default:
-          // do nothing if value is primitive.
+            // do nothing if value is primitive.
         }
       }
       return this;
@@ -103,17 +103,17 @@ export class Cache {
         break;
       }
       default:
-      // do nothing if value is primitive.
+        // do nothing if value is primitive.
     }
   }
 }
 
 const PARTIAL_CACHE = new Cache();
 
-export function partial(proc, value0) {
-  let cachedMap = PARTIAL_CACHE.get(proc);
+export function memoize(func, value0) {
+  let cachedMap = PARTIAL_CACHE.get(func);
   if (cachedMap == null) {
-    PARTIAL_CACHE.set(proc, (cachedMap = new Cache()));
+    PARTIAL_CACHE.set(func, cachedMap = new Cache());
   }
 
   let cachedProc = cachedMap.get(value0);
@@ -121,14 +121,14 @@ export function partial(proc, value0) {
     return cachedProc;
   }
 
-  function partialProc(...args) {
-    return proc(value0, ...args);
+  function memoizedFunc(...args) {
+    return func(value0, ...args);
   }
 
-  partialProc.arg = function arg(value1) {
-    return partial(partialProc, value1);
-  }
+  memoizedFunc.arg = function arg(value1) {
+    return memoize(memoizedFunc, value1);
+  };
 
-  cachedMap.set(value0, partialProc);
-  return partialProc;
+  cachedMap.set(value0, memoizedFunc);
+  return memoizedFunc;
 }

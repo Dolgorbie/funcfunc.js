@@ -123,10 +123,14 @@ export function uncurry4(proc) {
 
 export function pa(proc, ...args) {
   switch (args.length) {
-    case 0: return proc;
-    case 1: return pa1(proc, args[0]);
-    case 2: return pa2(proc, args[0], args[1]);
-    default: return _paN(proc, args);
+    case 0:
+      return proc;
+    case 1:
+      return pa1(proc, args[0]);
+    case 2:
+      return pa2(proc, args[0], args[1]);
+    default:
+      return _paN(proc, args);
   }
 }
 
@@ -144,10 +148,14 @@ function _paN(proc, args) {
 
 export function xpa(proc, ...args) {
   switch (args.length) {
-    case 0: return proc;
-    case 1: return xpa1(proc, args[0]);
-    case 2: return xpa2(proc, args[0], args[1]);
-    default: return _xpaN(proc, args);
+    case 0:
+      return proc;
+    case 1:
+      return xpa1(proc, args[0]);
+    case 2:
+      return xpa2(proc, args[0], args[1]);
+    default:
+      return _xpaN(proc, args);
   }
 }
 
@@ -165,9 +173,12 @@ function _xpaN(proc, args) {
 
 export function pipe(proc0, ...procs) {
   switch (procs.length) {
-    case 0: return proc0;
-    case 1: return pipe2(proc0, procs[0]);
-    default: return _pipeN(proc0, procs);
+    case 0:
+      return proc0;
+    case 1:
+      return pipe2(proc0, procs[0]);
+    default:
+      return _pipeN(proc0, procs);
   }
 }
 
@@ -188,9 +199,12 @@ function _pipeN(proc0, procs) {
 
 export function cmp(proc0, ...procs) {
   switch (procs.length) {
-    case 0: return proc0;
-    case 1: return cmp2(proc0, procs[0]);
-    default: return _cmpN(proc0, procs);
+    case 0:
+      return proc0;
+    case 1:
+      return cmp2(proc0, procs[0]);
+    default:
+      return _cmpN(proc0, procs);
   }
 }
 
@@ -209,10 +223,14 @@ function _cmpN(proc0, procs) {
 
 export function ctiv(proc, ...args) {
   switch (args.length) {
-    case 0: return ctiv0(proc);
-    case 1: return ctiv1(proc, args[0]);
-    case 2: return ctiv2(proc, args[0], args[1]);
-    default: return _ctivN(proc, args);
+    case 0:
+      return ctiv0(proc);
+    case 1:
+      return ctiv1(proc, args[0]);
+    case 2:
+      return ctiv2(proc, args[0], args[1]);
+    default:
+      return _ctivN(proc, args);
   }
 }
 
@@ -234,10 +252,14 @@ function _ctivN(proc, args) {
 
 export function ctivSplice(proc, ...args) {
   switch (args.length) {
-    case 0: return ctivSplice0(proc);
-    case 1: return ctivSplice1(proc, args[0]);
-    case 2: return ctivSplice2(proc, args[0], args[1]);
-    default: return _ctivSpliceN(proc, args);
+    case 0:
+      return ctivSplice0(proc);
+    case 1:
+      return ctivSplice1(proc, args[0]);
+    case 2:
+      return ctivSplice2(proc, args[0], args[1]);
+    default:
+      return _ctivSpliceN(proc, args);
   }
 }
 
@@ -259,10 +281,14 @@ function _ctivSpliceN(proc, args) {
 
 export function bictiv(proc, ...args) {
   switch (args.length) {
-    case 0: return bictiv0(proc);
-    case 1: return bictiv1(proc, args[0]);
-    case 2: return bictiv2(proc, args[0], args[1]);
-    default: return _bictivN(proc, args);
+    case 0:
+      return bictiv0(proc);
+    case 1:
+      return bictiv1(proc, args[0]);
+    case 2:
+      return bictiv2(proc, args[0], args[1]);
+    default:
+      return _bictivN(proc, args);
   }
 }
 
@@ -308,10 +334,14 @@ function _bictivN(proc, args) {
 
 export function bictivSplice(proc, ...args) {
   switch (args.length) {
-    case 0: return bictivSplice0(proc);
-    case 1: return bictivSplice1(proc, args[0]);
-    case 2: return bictivSplice2(proc, args[0], args[1]);
-    default: return _bictivSpliceN(proc, args);
+    case 0:
+      return bictivSplice0(proc);
+    case 1:
+      return bictivSplice1(proc, args[0]);
+    case 2:
+      return bictivSplice2(proc, args[0], args[1]);
+    default:
+      return _bictivSpliceN(proc, args);
   }
 }
 
@@ -322,7 +352,7 @@ export function bictivSplice0(proc) {
     } catch (error) {
       return reject(error);
     }
-  }
+  };
 }
 
 export function bictivSplice1(proc, arg0) {
@@ -332,7 +362,7 @@ export function bictivSplice1(proc, arg0) {
     } catch (error) {
       return reject(error);
     }
-  }
+  };
 }
 
 export function bictivSplice2(proc, arg0, arg1) {
@@ -342,7 +372,7 @@ export function bictivSplice2(proc, arg0, arg1) {
     } catch (error) {
       return reject(error);
     }
-  }
+  };
 }
 
 function _bictivSpliceN(proc, args) {
@@ -352,7 +382,7 @@ function _bictivSpliceN(proc, args) {
     } catch (error) {
       return reject(error);
     }
-  }
+  };
 }
 
 export function not(pred) {
@@ -361,9 +391,12 @@ export function not(pred) {
 
 export function and(pred0, ...preds) {
   switch (preds.length) {
-    case 0: return pred0;
-    case 1: return and2(pred0, preds[0]);
-    default: return _andN(pred0, preds);
+    case 0:
+      return pred0;
+    case 1:
+      return and2(pred0, preds[0]);
+    default:
+      return _andN(pred0, preds);
   }
 }
 
@@ -385,12 +418,14 @@ function _andN(pred0, preds) {
   };
 }
 
-
 export function or(pred0, ...preds) {
   switch (preds.length) {
-    case 0: return pred0;
-    case 1: return or2(pred0, preds[0]);
-    default: return _orN(pred0, preds);
+    case 0:
+      return pred0;
+    case 1:
+      return or2(pred0, preds[0]);
+    default:
+      return _orN(pred0, preds);
   }
 }
 

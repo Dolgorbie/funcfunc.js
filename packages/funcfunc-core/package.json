@@ -2,10 +2,9 @@
   "name": "funcfunc",
   "version": "0.0.1",
   "description": "functional programing framework",
-  "author": "Kuwabiraki Yûki",
   "license": "MIT",
+  "author": "Kuwabiraki Yûki",
   "type": "module",
-  "main": "./dist/main.js",
   "exports": {
     ".": {
       "import": "./dist/main.js",
@@ -16,6 +15,7 @@
       "default": "./dist/lib/*.js"
     }
   },
+  "main": "./dist/main.js",
   "scripts": {
     "build": "rollup -c",
     "test": "vitest",

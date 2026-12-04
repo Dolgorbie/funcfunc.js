@@ -131,7 +131,7 @@ export function idiv(x0, x1) {
 }
 
 export function imod(x0, x1) {
-  return ((x0 % x1) + x1) % x1
+  return ((x0 % x1) + x1) % x1;
 }
 
 export function toNumber(value) {

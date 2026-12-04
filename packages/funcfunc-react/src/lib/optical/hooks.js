@@ -2,6 +2,7 @@ import { chain, lens, path } from "funcfunc/optical";
 import { every2 } from "funcfunc/sequence/array-utils";
 import { useEffect, useMemo, useRef } from "react";
 
+
 export function useLens(view, update, thisArg = void 0) {
   return useMemo(() => lens(view, update, thisArg), [view, update, thisArg]);
 }
