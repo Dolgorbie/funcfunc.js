@@ -19,7 +19,8 @@
   "scripts": {
     "build": "rollup -c",
     "test": "vitest",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "format": "dprint fmt src"
   },
   "devDependencies": {
     "@types/react": "^19.2.2",

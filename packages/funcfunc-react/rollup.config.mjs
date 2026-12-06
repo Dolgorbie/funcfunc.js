@@ -8,7 +8,7 @@ import { defineConfig } from "rollup";
 const libbasedir = join(import.meta.dirname, "/src/lib");
 const libfiles = globSync(
   ["**/*.js", "**/*.jsx"].map((p) => join(libbasedir, p)),
-  { exclude: ["/**/*.test.js", "/**/*.test.jsx"] },
+  { exclude: (path) => path.endsWith(".test.js") || path.endsWith(".test.jsx") },
 );
 const libentries = Object.fromEntries(
   libfiles.map((path) => [

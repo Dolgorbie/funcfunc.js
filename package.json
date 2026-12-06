@@ -11,7 +11,8 @@
     "clean": "npm run clean -w packages/funcfunc-core & npm run clean -w packages/funcfunc-react",
     "clean-build": "npm run clean & npm run build",
     "dev": "npm run dev -w packages/examples/ai-client",
-    "test-core": "npm run test -w packages/funcfunc-core"
+    "test-core": "npm run test -w packages/funcfunc-core",
+    "format":"npm run format -w packages/funcfunc-core & npm run format -w packages/funcfunc-react"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
