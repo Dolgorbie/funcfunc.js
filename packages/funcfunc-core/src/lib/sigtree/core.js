@@ -22,36 +22,53 @@ export function effect(handler, ...sigs) {
 }
 
 export function deref(sig) {
-  sig._update?.();
-  return sig._value;
+  return sig._deref();
 }
 
-export function swap(sig, func, ...args) {
-  if (!("_updateRoot" in sig)) {
-    throw TypeError("immutable signal");
-  }
+export function session(run) {
+  const roots = [];
+  const effects = [];
 
-  const { _root, _changed } = sig._updateRoot(func, ...args);
-
-  if (_changed) {
-    const errors = [];
-    const effects = [..._root._effectSet];
-    _staleAllChildren(effects, [..._root._childSet]);
-
-    for (const e of effects) {
-      switch (e._state) {
-        case _ST_DISABLED:
-          throw Error("disabled effect");
-        case _ST_FRESH:
-          e._state = _ST_STALE;
-          break;
-        case _ST_STALE:
-          break;
-        default:
-          throw Error("unrecognized state");
-      }
+  const swap = (sig, func, ...args) => {
+    if (!("_updateRoot" in sig)) {
+      throw TypeError("immutable signal");
     }
 
+    const { _root, _changed, _next } = sig._updateRoot(func, ...args);
+    if (_changed && !roots.includes(_root)) {
+      roots.push(_root);
+      effects.push(..._root._effectSet);
+      _staleAllChildren(effects, [..._root._childSet]);
+    }
+
+    return _next;
+  };
+
+  const errors = [];
+
+  try {
+    run(swap);
+  } catch (err) {
+    errors.push(err);
+  }
+
+  for (const e of effects) {
+    switch (e._state) {
+      case _ST_DISABLED:
+        // Because of unreachable case:
+        throw Error("disabled effect");
+      case _ST_FRESH:
+        e._state = _ST_STALE;
+        break;
+      case _ST_STALE:
+        break;
+      default:
+        // Because of unreachable case:
+        throw Error("unrecognized state");
+    }
+  }
+
+  session((swap) => {
     for (const e of effects) {
       try {
         switch (e._state) {
@@ -60,7 +77,7 @@ export function swap(sig, func, ...args) {
           case _ST_FRESH:
             break;
           case _ST_STALE:
-            e._invoke();
+            e._invoke(swap);
             break;
           default:
             throw Error("unrecognized state");
@@ -69,12 +86,20 @@ export function swap(sig, func, ...args) {
         errors.push(err);
       }
     }
+  });
 
-    if (errors.length > 0) {
+  switch (errors.length) {
+    case 0:
+      break;
+    case 1:
+      throw errors[0];
+    default:
       throw new AggregateError(errors, "some effects threw errors.");
-    }
   }
+}
 
+export function swap(sig, func, ...args) {
+  session((swap) => swap(sig, func, ...args));
   return deref(sig);
 }
 
@@ -90,12 +115,8 @@ function _staleAllChildren(effects, children) {
       case _ST_DISABLED:
         throw Error("disabled signal");
       case _ST_FRESH: {
-        for (const e of target._effectSet) {
-          effects.push(e);
-        }
-        for (const c of target._childSet) {
-          nextChildren.push(c);
-        }
+        effects.push(...target._effectSet);
+        nextChildren.push(...target._childSet);
         target._state = _ST_STALE;
         break;
       }
@@ -150,38 +171,33 @@ class _Atom {
   _effectSet = new Set();
   _childSet = new Set();
 
-  _value = void 0;
-
   constructor(value) {
     this._value = value;
   }
 
+  _deref() {
+    return this._value;
+  }
+
   /**
-   * @param {(...xs: any[]) => any} toNext
+   * @param {(...xs: any[]) => any} func
    * @param  {...any} args
    * @returns {{ _root:_Atom, _changed:boolean }}
    */
-  _updateRoot(toNext, ...args) {
+  _updateRoot(func, ...args) {
     const prev = this._value;
-    const next = toNext(prev, ...args);
+    const next = func(prev, ...args);
 
     this._value = next;
 
-    return { _root: this, _changed: !Object.is(prev, next) };
+    return { _root: this, _changed: !Object.is(prev, next), _next: next };
   }
 }
 
 class _Focus {
   _effectSet = new Set();
   _childSet = new Set();
-
-  _optical = null;
-  _depSig = null;
-
-  _depValue = void 0;
-  _value = void 0;
-
-  _state = _ST_DISABLED;
+  _state = _ST_FRESH;
   _count = 0;
 
   constructor(optical, sig) {
@@ -191,13 +207,12 @@ class _Focus {
     this._value = optical.view(this._depValue);
   }
 
-  _update() {
+  _deref() {
     const { _state } = this;
 
     switch (_state) {
       case _ST_FRESH:
         break;
-      case _ST_DISABLED:
       case _ST_STALE: {
         const dv = deref(this._depSig);
         if (Object.is(dv, this._depValue)) {
@@ -214,12 +229,16 @@ class _Focus {
     if (_state === _ST_STALE) {
       this._state = _ST_FRESH;
     }
+
+    return this._value;
   }
 
   _updateRoot(toNext, ...args) {
-    return this._depSig._updateRoot((prevDepValue) =>
-      this._optical.over(prevDepValue, (prev) => toNext(prev, ...args))
+    let _next;
+    const { _root, _changed } = this._depSig._updateRoot((prevDepValue) =>
+      this._optical.over(prevDepValue, (prev) => (_next = toNext(prev, ...args)))
     );
+    return { _root, _changed, _next };
   }
 
   _setup() {
@@ -259,7 +278,7 @@ class _Track {
     this._value = func(...this._depValues);
   }
 
-  _update() {
+  _deref() {
     const { _state } = this;
 
     switch (_state) {
@@ -282,6 +301,8 @@ class _Track {
     if (_state === _ST_STALE) {
       this._state = _ST_FRESH;
     }
+
+    return this._value;
   }
 
   _setup() {
