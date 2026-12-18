@@ -157,7 +157,7 @@ export function findTail(pred, array) {
       break;
     }
   }
-  return Array.prototype.slice.call(array, i);
+  return i !== length && Array.prototype.slice.call(array, i);
 }
 
 export function takeWhile(pred, array) {

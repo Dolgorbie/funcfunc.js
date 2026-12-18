@@ -1,4 +1,5 @@
-import { flatMap1, map1 } from "./sequence/array-utils";
+import { map1 } from "./sequence/array-utils";
+import { car, cdr, cons, isNil, lconcat, lfindTail, lforEach1, listOf, lmap1, nil } from "./sequence/list";
 
 
 export const UNDEFINED_CLASS = Symbol("marker for undefined class");
@@ -140,11 +141,17 @@ class _ProtoMap {
     }
     return true;
   }
+
+  derive() {
+    throw TypeError("prototype base protocol not support custom derivisions");
+  }
 }
 
 class _TypeKeyMap {
   _implMap = new Map();
-  _typeTree = new Map();
+  _ansestorMap = new Map();
+  _parentsMap = new Map();
+  _childrenMap = new Map();
 
   constructor(defaultImpl, typeKey) {
     this._defaultImpl = { ...defaultImpl };
@@ -157,20 +164,18 @@ class _TypeKeyMap {
       throw void 0;
     }
 
-    const { _implMap, _typeTree, _typeKey } = this;
+    const { _implMap, _ansestorMap, _typeKey } = this;
 
-    for (let types = [target[_typeKey]]; types != null; types = flatMap1((t) => _typeTree.get(t) ?? [], types)) {
-      for (const type of types) {
-        const impl = _implMap.get(type);
-        if (impl === void 0) {
-          continue;
-        }
-        const method = impl[methodName];
-        if (method == null) {
-          continue;
-        }
-        return method;
+    for (const type of _ansestorMap.get(target[_typeKey]) ?? listOf(type)) {
+      const impl = _implMap.get(type);
+      if (impl === void 0) {
+        continue;
       }
+      const method = impl[methodName];
+      if (method == null) {
+        continue;
+      }
+      return method;
     }
     return this.getDefaultMethod(methodName);
   }
@@ -201,6 +206,59 @@ class _TypeKeyMap {
     }
     return true;
   }
+
+  derive(child, parents) {
+    let regParents = this._parentsMap.get(child);
+    if (regParents == null) {
+      this._parentsMap.set(child, regParents = []);
+    }
+    regParents.unshift(...parents);
+
+    for (const p of parents) {
+      let regChildren = this._childrenMap.get(p);
+      if (regChildren == null) {
+        this._childrenMap.set(p, regChildren = []);
+      }
+      regChildren.push(child);
+    }
+
+    this._updateAnsestor(child);
+
+    lforEach1((c) => this._updateAnsestor(c), this._childrenMap(child));
+
+    return this;
+  }
+
+  _updateAnsestor(child) {
+    const parents = this._parentsMap.get(child);
+    const newAnsestors = cons(child, _merge(listOf(...map1((p) => this._ansestorMap.get(p) ?? listOf(p), parents))));
+    this._ansestorMap.set(child, newAnsestors);
+  }
+}
+
+function _merge(lines) {
+  if (isNil(lines)) {
+    return nil;
+  }
+  const line0 = car(lines);
+  const restLines = cdr(lines);
+
+  if (isNil(line0)) {
+    return _merge(restLines);
+  }
+
+  const head = car(line0);
+  const tail = cdr(line0);
+
+  const found = lfindTail((line) => lfindTail((x) => x === head, line), lmap1(cdr, restLines));
+  if (found) {
+    return _merge(lconcat(restLines, listOf(line0)));
+  }
+
+  return cons(
+    head,
+    _merge(cons(tail, lmap1((line) => !isNil(line) && car(line) === head ? cdr(line) : line, restLines))),
+  );
 }
 
 class Registry {
@@ -219,6 +277,11 @@ class Registry {
 
   satisfies(target) {
     return this._mappings.satisfies(target);
+  }
+
+  derive(child, ...parents) {
+    this._mappings.derive(child, parents);
+    return this;
   }
 }
 

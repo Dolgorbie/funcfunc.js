@@ -439,7 +439,7 @@ export function lfindTail(pred, list) {
       return result;
     }
   }
-  return nil;
+  return false;
 }
 
 export function lreverseTakeWhile(pred, list) {
