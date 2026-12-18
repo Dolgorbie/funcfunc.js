@@ -1,4 +1,4 @@
-import { map1 } from "./sequence/array-utils";
+import { flatMap1, map1 } from "./sequence/array-utils";
 
 
 export const UNDEFINED_CLASS = Symbol("marker for undefined class");
@@ -159,16 +159,18 @@ class _TypeKeyMap {
 
     const { _implMap, _typeTree, _typeKey } = this;
 
-    for (let type = target[_typeKey]; type != null; type = _typeTree.get(type)) {
-      const impl = _implMap.get(type);
-      if (impl === void 0) {
-        continue;
+    for (let types = [target[_typeKey]]; types != null; types = flatMap1((t) => _typeTree.get(t) ?? [], types)) {
+      for (const type of types) {
+        const impl = _implMap.get(type);
+        if (impl === void 0) {
+          continue;
+        }
+        const method = impl[methodName];
+        if (method == null) {
+          continue;
+        }
+        return method;
       }
-      const method = impl[methodName];
-      if (method == null) {
-        continue;
-      }
-      return method;
     }
     return this.getDefaultMethod(methodName);
   }
