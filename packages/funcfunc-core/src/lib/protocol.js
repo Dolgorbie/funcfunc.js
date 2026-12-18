@@ -25,7 +25,7 @@ class _ProtoMap {
 
     const { _implMap } = this;
 
-    for (let proto = Object.getPrototypeOf(target).prototype; proto !== null; proto = Object.getPrototypeOf(proto)) {
+    for (let proto = Object.getPrototypeOf(target); proto !== null; proto = Object.getPrototypeOf(proto)) {
       const impl = _implMap.get(proto);
       if (impl === void 0) {
         continue;
