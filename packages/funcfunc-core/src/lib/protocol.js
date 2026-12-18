@@ -64,14 +64,14 @@ class _ProtoMap {
 
   _setUndefinedImpl(impl) {
     if (!this._satisfies(impl)) {
-      throw RangeError("lacks of implementation");
+      throw RangeError("lacks implementation");
     }
     this._undefImpl = { ...impl };
   }
 
   _setNullImpl(impl) {
     if (!this._satisfies(impl)) {
-      throw RangeError("lacks of implementation");
+      throw RangeError("lacks implementation");
     }
     this._nullImpl = { ...impl };
   }
