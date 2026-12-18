@@ -66,14 +66,14 @@ class _ProtoMap {
     if (!this._satisfies(impl)) {
       throw RangeError("lacks of implementation");
     }
-    this._undefImpl = impl;
+    this._undefImpl = { ...impl };
   }
 
   _setNullImpl(impl) {
     if (!this._satisfies(impl)) {
       throw RangeError("lacks of implementation");
     }
-    this._nullImpl = impl;
+    this._nullImpl = { ...impl };
   }
 
   deleteImpl(targetClass) {
