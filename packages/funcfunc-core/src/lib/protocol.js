@@ -1,5 +1,5 @@
-import { map1 } from "./sequence/array-utils";
-import { car, cdr, cons, isNil, lconcat, lfindTail, lflatMap1, lforEach1, listOf, lmap1, nil } from "./sequence/list";
+import { forEach1, map1 } from "./sequence/array-utils";
+import { car, cdr, cons, isNil, lconcat, lfindTail, listOf, lmap1, nil } from "./sequence/list";
 
 
 export const UNDEFINED_CLASS = Symbol("marker for undefined class");
@@ -223,11 +223,17 @@ class _TypeKeyMap {
     }
 
     this._updateAnsestor(child);
-
-    const descendants = lflatMap1((c) => this._ansestorMap.get(c) ?? listOf(c), this._childrenMap.get(child) ?? nil);
-    lforEach1((c) => this._updateAnsestor(c), descendants);
-
+    this._updateDescendants(child);
     return this;
+  }
+
+  _updateDescendants(parent) {
+    const children = this._childrenMap.get(parent);
+    if (children == null) {
+      return;
+    }
+    forEach1((c) => this._updateAnsestor(c), children);
+    forEach1((c) => this._updateDescendants(c), children);
   }
 
   _updateAnsestor(child) {
